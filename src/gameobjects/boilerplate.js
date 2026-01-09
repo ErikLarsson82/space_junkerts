@@ -1,7 +1,7 @@
 
 /** @type {GameObject} */
 const gameobject_boilerplate = {
-    init: (world, json) => {
+    init: (gamestate, world, json) => {
         
     },
     update: (gamestate, world) => {

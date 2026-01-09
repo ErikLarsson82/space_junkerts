@@ -29,6 +29,9 @@ function initGamepad(gamestate) {
     // @ts-ignore    
     gamepad.on('release', 'stick_axis_right', e => gamestate.axis_right = null)
 
+    gamepad.on('hold',    'button_1', () => gamestate.button_1 = true)
+    gamepad.on('release', 'button_1', () => gamestate.button_1 = false)
+
     /*
     gamepad.on('hold',    'shoulder_bottom_right ', e => p[e.player].buttons.shoulder_bottom_right = true)
     gamepad.on('release', 'shoulder_bottom_right ', e => p[e.player].buttons.shoulder_bottom_right = false)

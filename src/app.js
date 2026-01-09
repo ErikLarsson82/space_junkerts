@@ -1,39 +1,43 @@
 
 const Box2D = require('./Box2D-module')
 const { SCREEN_WIDTH, SCREEN_HEIGHT } = require('./magic_numbers')
-const mapLoader = require('./util/mapLoader')
-const initGamepad = require('./gamepads/gamepad_interface')
+const map_loader = require('./util/map_loader')
+const init_gamepad = require('./gamepads/gamepad_interface')
 const { assertNotNull } = require('./util/helpers')
-const _map_empty = require('../json/map_empty.json')
-const _spaceship = require('../json/spaceship.json')
-const gameobject_player_spaceship = require('./gameobjects/player_spaceship')
-const gameobject_star_handler = require('./gameobjects/star_handler')
+const _map = require('../json/map.json')
+const _astronaut = require('../json/astronaut.json')
+const _district_nebula = require('../json/district_nebula.json')
+const _stone = require('../json/stone.json')
+const gameobject_astronaut = require('./gameobjects/player_astronaut')
+const gameobject_module_world_distance_calculator = require('./gameobjects/module_world_distance_calculator')
+const gameobject_stone = require('./gameobjects/module_stone')
+const event_handler_import = require('./event_handler')
 
 const spaceship_sprite = new Image()
 spaceship_sprite.src = "images/spaceship.png"
-const star_sprite = new Image()
-star_sprite.src = "images/star.png"
-const puff_of_smoke_sprite = new Image()
-puff_of_smoke_sprite.src = "images/puff_of_smoke.png"
 
 /**
  * @type {SpriteSheetMap}
  */
 const spritesheets = {
     player_ship: spaceship_sprite,
-    star: star_sprite,
-    puff_of_smoke: puff_of_smoke_sprite,
 }
 
+/** @type {JsonAssets} */
 const json = {
-    map: _map_empty,
-    spaceship: _spaceship,
+    map: _map,
+    astronaut: _astronaut,
+    district_nebula: _district_nebula,
+    stone: _stone,
 }
 
 /** @type {HTMLCanvasElement | null} */
 var canvas
 /** @type {CanvasRenderingContext2D | null} */
 var context
+
+/** @type {event_handler_import.EventHandler | null} */
+var event_handler
 
 /** @type {erlWorldWrapper | null} */
 var world = null
@@ -55,23 +59,27 @@ const PHYSICS_SCALE = 45
 const gamestate = {
     axis_left: null,
     axis_right: null,
-    angle: 0,
-    stars: []
+    button_1: false,
+    space_location: 'DEEP_SPACE',
+    stones: [],
 }
 
 /**
  * @type {GameObject[]}
  */
 const gameobjects = [    
-    gameobject_star_handler,
-    gameobject_player_spaceship,
+    gameobject_astronaut,
+    gameobject_module_world_distance_calculator,
+    gameobject_stone,
 ]
 
 window.addEventListener('load', init)
 
 function init() {
     
-    initGamepad(gamestate)
+    init_gamepad(gamestate)
+
+    event_handler = event_handler_import.init_event_handler()
     
     // @ts-ignore
     canvas = document.getElementById('canvas')
@@ -93,10 +101,9 @@ function init() {
     world = new Box2D.Dynamics.b2World(new b2Vec2(0, 0), true)
     if (!world) throw new Error('Unable to create Box2D world')
         
-    // world.SetDebugDraw(debugDraw)
-    mapLoader(world, json.map)
+    map_loader(world, json.map)
     
-    gameobjects.forEach(({init}) => init(gamestate, assertNotNull(world), json))
+    gameobjects.forEach(({init}) => init(gamestate, assertNotNull(world), json, assertNotNull(event_handler)))
     
     world.SetContactListener(contactListener)
 
@@ -110,8 +117,10 @@ function gameTick() {
     world.Step(delta, 4, 4)
 
     gameobjects.forEach(({update}) => 
-        update(gamestate, assertNotNull(world))
+        update(gamestate, assertNotNull(world), assertNotNull(event_handler))
     )
+
+    destroy_bodies(world)
 
     drawWorld()
 
@@ -131,4 +140,13 @@ function drawWorld() {
     context.scale(1, -1)
     world.DrawDebugData()
     context.restore()
+}
+
+// @ts-ignore
+function destroy_bodies(world) {
+    for (let body = world.GetBodyList(); body; body = body.GetNext()) {
+        if (body.remove) {
+            world.DestroyBody(body)
+        }
+    }
 }

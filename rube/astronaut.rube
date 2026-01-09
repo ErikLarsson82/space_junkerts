@@ -94,7 +94,7 @@
         "linearVelocity" : 0,
         "massData-I" : 0.002513274317607284,
         "massData-mass" : 0.1256637126207352,
-        "name" : "astronaut",
+        "name" : "astronaut_body",
         "position" : 0,
         "type" : "dynamic"
       }

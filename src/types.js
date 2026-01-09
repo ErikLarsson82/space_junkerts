@@ -3,8 +3,9 @@
  * @typedef {Object} GameState
  * @property {[number, number] | null} axis_left
  * @property {[number, number] | null} axis_right
- * @property {number} angle
- * @property {Star[]} stars
+ * @property {boolean} button_1
+ * @property {SpaceLocation} space_location
+ * @property {Vec2[]} stones
  */
 
 /**
@@ -12,6 +13,17 @@
  * @property {any} ApplyImpulse
  * @property {any} GetPosition
  * @property {any} SetLinearDamping
+ * @property {any} GetTransform
+ * @property {any} GetFixtureList
+ * @property {any} remove // Now this.... is pod racing
+ */
+
+/**
+ * @typedef {Object} erlRawBodyWrapper 
+ * @property {any} allowSleep
+ * @property {any} autoClearForces
+ * @property {any} body
+ * @property {any} allowSleep
  */
 
 /**
@@ -20,12 +32,14 @@
  * @property {any} SetContactListener
  * @property {any} Step
  * @property {any} DrawDebugData
+ * @property {any} GetBodyList
+ * @property {any} DestroyBody
  */
 
 /**
  * @typedef {Object} GameObject
- * @property {(gamestate: GameState, world: erlWorldWrapper, json: any) => void} init
- * @property {(arg0: GameState, arg1: erlWorldWrapper) => void} update
+ * @property {(gamestate: GameState, world: erlWorldWrapper, json: any, event_handler: import("./event_handler").EventHandler) => void} init
+ * @property {(arg0: GameState, arg1: erlWorldWrapper, arg2: import("./event_handler").EventHandler) => void} update
  * @property {(gamestate: GameState, world: erlWorldWrapper,context: CanvasRenderingContext2D, spritesheets: SpriteSheetMap) => void} draw
  */
 
@@ -44,4 +58,12 @@
  * @property {number} x
  * @property {number} y
  * @property {number} depth
+ */
+
+/**
+ * @typedef {"DEEP_SPACE" | "NEBULA" | "ANDROMEDA"} SpaceLocation
+ */
+
+/**
+ * @typedef {Record<string, erlRawBodyWrapper>} JsonAssets
  */
