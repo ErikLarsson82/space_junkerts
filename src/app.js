@@ -58,12 +58,12 @@ const PHYSICS_SCALE = 45
  * @type {GameState}
  */
 const gamestate = {
+    camera: { x: 0, y: 0 },
     axis_left: null,
     axis_right: null,
     button_1: false,
     space_location: 'DEEP_SPACE',
     stones: [],
-    camera: { x: 0, y: 0 },
 }
 
 /**

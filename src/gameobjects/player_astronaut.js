@@ -4,12 +4,12 @@ const { iterate_bodies, box2dToScreenPosition, aim } = require('../util/helpers'
 /** @type {GameObject} */
 const gameobject_player_astronaut = {
     init: (gamestate, world, json, event_handler) => {
-        iterate_bodies(world, 'spawn', spawn_body => {
+        iterate_bodies(world, n=>n==='spawn', spawn_body => {
             map_loader(world, json.astronaut, {x: spawn_body.GetPosition().x, y: spawn_body.GetPosition().y})
         })
     },
     update: (gamestate, world, event_handler) => {
-        iterate_bodies(world, 'astronaut_body', body => {
+        iterate_bodies(world, n=>n==='astronaut_body', body => {
             if (gamestate.axis_left === null) return
             body.ApplyImpulse(aim(gamestate.axis_left, 0.05), body.GetPosition())
             body.SetLinearDamping(4)
@@ -21,7 +21,7 @@ const gameobject_player_astronaut = {
     },
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== "RENDER_BOX2D") return
-        iterate_bodies(world, 'astronaut_body', body => {            
+        iterate_bodies(world, n=>n==='astronaut_body', body => {            
             context.save()
             const pos = box2dToScreenPosition(body.GetPosition())
             context.translate(pos.x, pos.y)

@@ -1,12 +1,12 @@
 
 /**
  * @typedef {Object} GameState
+ * @property {Vec2} camera 
  * @property {[number, number] | null} axis_left
  * @property {[number, number] | null} axis_right
  * @property {boolean} button_1
  * @property {SpaceLocation} space_location
  * @property {Vec2[]} stones
- * @property {Vec2} camera 
  */
 
 /**

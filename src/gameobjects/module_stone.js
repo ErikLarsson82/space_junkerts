@@ -13,7 +13,7 @@ const gameobject_stone = {
     },
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== "RENDER_BOX2D") return
-        iterate_bodies(world, 'stone', body => {
+        iterate_bodies(world, n=>n==='stone', body => {
             context.save()
             context.fillStyle = 'purple'
             context.strokeStyle = 'white'

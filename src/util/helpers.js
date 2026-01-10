@@ -3,12 +3,12 @@ const { PHYSICS_SCALE } = require("../magic_numbers");
 /**
  * 
  * @param {any} world
- * @param {string} id 
+ * @param {(id: string) => boolean} matcher
  * @param {(arg0: erlBodyWrapper) => void} fn 
  */
-function iterate_bodies(world, id, fn) {
+function iterate_bodies(world, matcher, fn) {
     for (let body = world.GetBodyList(); body; body = body.GetNext()) {
-        if (body.name === id) {
+        if (matcher(body.name)) {
             fn(body)
         }
     }
@@ -55,7 +55,28 @@ function aim(arr, magnitude = 1) {
 }
 
 
+
+/**
+ * 
+ * @param {erlBodyWrapper} bodyA 
+ * @param {erlBodyWrapper} bodyB 
+ * @returns 
+ */
+function distance(bodyA, bodyB) {
+    let posA = bodyA.GetPosition()
+    let posB = bodyB.GetPosition()
+
+    let dx = posB.x - posA.x
+    let dy = posB.y - posA.y
+    let distance = Math.sqrt(dx * dx + dy * dy)
+
+    return distance
+}
+
+
+
 module.exports = {
+    distance,
     iterate_bodies,
     assertNotNull,
     box2dToScreenPosition,

@@ -1,5 +1,5 @@
-const { PHYSICS_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT } = require("../magic_numbers")
-const { iterate_bodies, box2dToScreenPosition } = require("../util/helpers")
+const { PHYSICS_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, NEBULA_CLOSING_DISTANCE } = require("../magic_numbers")
+const { iterate_bodies, box2dToScreenPosition, distance } = require("../util/helpers")
 
 /** @type {GameObject} */
 const gameobject_camera = {
@@ -7,12 +7,24 @@ const gameobject_camera = {
         
     },
     update: (gamestate, world) => {
-        if (gamestate.space_location !== 'DEEP_SPACE') return
-        iterate_bodies(world, 'astronaut_body', body => {
-            const pos = camera_translation(body.GetPosition())
-            gamestate.camera.x = pos.x
-            gamestate.camera.y = pos.y
-        })        
+        if (gamestate.space_location === 'DEEP_SPACE') {
+            iterate_bodies(world, n=>n==='astronaut_body', body => {
+                const pos = camera_translation_center_on(body.GetPosition())
+                gamestate.camera.x = pos.x
+                gamestate.camera.y = pos.y
+            })        
+        } else {
+            // Inside nebula
+            iterate_bodies(world, n=>n ? n.includes('district_') : false, body => {
+                iterate_bodies(world, n=>n==='astronaut_body', astronaut_body => {
+                    if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
+                        const pos = camera_translation_center_on(body.GetPosition())
+                        gamestate.camera.x = pos.x
+                        gamestate.camera.y = pos.y
+                    }
+                })
+            })
+        }
     },
     draw: (gamestate, world, context, spritesheets) => {
         
@@ -24,7 +36,7 @@ const gameobject_camera = {
  * @param {Vec2} pos 
  * @returns 
  */
-function camera_translation(pos) {
+function camera_translation_center_on(pos) {
     const screen_pos = box2dToScreenPosition(pos)
     return {
         x: screen_pos.x - (SCREEN_WIDTH / 2),
