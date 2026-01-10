@@ -13,23 +13,32 @@ const labels = {
 let json_pointer = null
 
 /** @type {GameObject} */
-const gameobject_module_world_distance_calculator = {
+const module_nebula_detector = {
     init: (gamestate, world, json) => {
         json_pointer = json
     },
     update: (gamestate, world) => {
-        if (gamestate.space_location !== 'DEEP_SPACE') return
         iterate_bodies(world, 'astronaut_body', astronaut_body => {
+            let found = false
             iterate_bodies(world, 'district_nebula', body => {
                 if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
                     gamestate.space_location = 'NEBULA'
-                    map_loader(world, assertNotNull(json_pointer).district_nebula)                    
+                    found = true
                 }
             })
+            iterate_bodies(world, 'district_andromeda', body => {
+                if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
+                    gamestate.space_location = 'ANDROMEDA'
+                    found = true
+                }
+            })
+            if (!found) {
+                gamestate.space_location = "DEEP_SPACE"
+            }
         })
     },
-    draw: (gamestate, world, context, spritesheets) => {
-
+    draw: (render_pass, gamestate, world, context, spritesheets) => {
+        if (render_pass !== "RENDER_UI") return
         context.fillStyle = 'white'
         context.save()
         context.translate(SCREEN_WIDTH / 2, 100)
@@ -76,4 +85,4 @@ function distance(bodyA, bodyB) {
 }
 
 
-module.exports = gameobject_module_world_distance_calculator
+module.exports = module_nebula_detector

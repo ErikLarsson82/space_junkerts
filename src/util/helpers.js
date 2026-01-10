@@ -1,3 +1,4 @@
+const { PHYSICS_SCALE } = require("../magic_numbers");
 
 /**
  * 
@@ -32,8 +33,8 @@ function assertNotNull(value) {
  */
 function box2dToScreenPosition(pos) {
     return {
-        x: (pos.x * 45),
-        y: (pos.y * -45),
+        x: (pos.x * PHYSICS_SCALE),
+        y: (pos.y * -PHYSICS_SCALE),
     }
 }
 

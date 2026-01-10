@@ -3,7 +3,7 @@ const { iterate_bodies, box2dToScreenPosition, aim } = require('../util/helpers'
 
 /** @type {GameObject} */
 const gameobject_player_astronaut = {
-    init: (_gamestate, world, json, _event_handler) => {
+    init: (gamestate, world, json, event_handler) => {
         iterate_bodies(world, 'spawn', spawn_body => {
             map_loader(world, json.astronaut, {x: spawn_body.GetPosition().x, y: spawn_body.GetPosition().y})
         })
@@ -19,7 +19,8 @@ const gameobject_player_astronaut = {
             event_handler.dispatch('EXIT_NEBULA')
         }
     },
-    draw: (gamestate, world, context, spritesheets) => {
+    draw: (render_pass, gamestate, world, context, spritesheets) => {
+        if (render_pass !== "RENDER_BOX2D") return
         iterate_bodies(world, 'astronaut_body', body => {            
             context.save()
             const pos = box2dToScreenPosition(body.GetPosition())

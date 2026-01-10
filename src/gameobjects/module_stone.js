@@ -6,18 +6,13 @@ const { iterate_bodies } = require("../util/helpers")
 /** @type {GameObject} */
 const gameobject_stone = {
     init: (gamestate, world, json, event_handler) => {
-        event_handler.subscribe('player', (event) => {
-            if (event === 'EXIT_NEBULA') {
-                iterate_bodies(world, 'stone', body => {
-                    body.remove = true
-                })
-            }
-        })
+        
     },
     update: (gamestate, world) => {
         
     },
-    draw: (gamestate, world, context, spritesheets) => {
+    draw: (render_pass, gamestate, world, context, spritesheets) => {
+        if (render_pass !== "RENDER_BOX2D") return
         iterate_bodies(world, 'stone', body => {
             context.save()
             context.fillStyle = 'purple'

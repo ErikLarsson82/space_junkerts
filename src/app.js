@@ -9,8 +9,9 @@ const _astronaut = require('../json/astronaut.json')
 const _district_nebula = require('../json/district_nebula.json')
 const _stone = require('../json/stone.json')
 const gameobject_astronaut = require('./gameobjects/player_astronaut')
-const gameobject_module_world_distance_calculator = require('./gameobjects/module_world_distance_calculator')
+const gameobject_module_nebula_detector = require('./gameobjects/module_nebula_detector')
 const gameobject_stone = require('./gameobjects/module_stone')
+const gameobject_module_camera = require('./gameobjects/module_camera')
 const event_handler_import = require('./event_handler')
 
 const spaceship_sprite = new Image()
@@ -62,14 +63,16 @@ const gamestate = {
     button_1: false,
     space_location: 'DEEP_SPACE',
     stones: [],
+    camera: { x: 0, y: 0 },
 }
 
 /**
  * @type {GameObject[]}
  */
 const gameobjects = [    
+    gameobject_module_camera,
     gameobject_astronaut,
-    gameobject_module_world_distance_calculator,
+    gameobject_module_nebula_detector,
     gameobject_stone,
 ]
 
@@ -103,7 +106,9 @@ function init() {
         
     map_loader(world, json.map)
     
-    gameobjects.forEach(({init}) => init(gamestate, assertNotNull(world), json, assertNotNull(event_handler)))
+    gameobjects.forEach(
+        ({init}) => init(gamestate, assertNotNull(world), json, assertNotNull(event_handler))
+    )
     
     world.SetContactListener(contactListener)
 
@@ -116,16 +121,23 @@ function gameTick() {
     
     world.Step(delta, 4, 4)
 
-    gameobjects.forEach(({update}) => 
-        update(gamestate, assertNotNull(world), assertNotNull(event_handler))
+    gameobjects.forEach(
+        ({update}) => update(gamestate, assertNotNull(world), assertNotNull(event_handler))
     )
 
     destroy_bodies(world)
 
     drawWorld()
 
-    gameobjects.forEach(({draw}) => 
-        draw(gamestate, assertNotNull(world), assertNotNull(context), spritesheets)
+    context?.save()
+    context?.translate(-gamestate.camera.x, -gamestate.camera.y)
+    gameobjects.forEach(
+        ({draw}) => draw("RENDER_BOX2D", gamestate, assertNotNull(world), assertNotNull(context), spritesheets)
+    )
+    context?.restore()
+
+    gameobjects.forEach(
+        ({draw}) => draw("RENDER_UI", gamestate, assertNotNull(world), assertNotNull(context), spritesheets)
     )
 }
 

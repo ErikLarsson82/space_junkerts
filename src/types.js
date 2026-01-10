@@ -6,6 +6,11 @@
  * @property {boolean} button_1
  * @property {SpaceLocation} space_location
  * @property {Vec2[]} stones
+ * @property {Vec2} camera 
+ */
+
+/**
+ * @typedef {"RENDER_BOX2D" | "RENDER_UI"} RenderPass
  */
 
 /**
@@ -40,7 +45,7 @@
  * @typedef {Object} GameObject
  * @property {(gamestate: GameState, world: erlWorldWrapper, json: any, event_handler: import("./event_handler").EventHandler) => void} init
  * @property {(arg0: GameState, arg1: erlWorldWrapper, arg2: import("./event_handler").EventHandler) => void} update
- * @property {(gamestate: GameState, world: erlWorldWrapper,context: CanvasRenderingContext2D, spritesheets: SpriteSheetMap) => void} draw
+ * @property {(render_pass: RenderPass, gamestate: GameState, world: erlWorldWrapper,context: CanvasRenderingContext2D, spritesheets: SpriteSheetMap) => void} draw
  */
 
 /**
