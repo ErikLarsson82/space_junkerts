@@ -4,4 +4,7 @@ module.exports = {
     SCREEN_HEIGHT: 1080,
     NEBULA_CLOSING_DISTANCE: 10,
     PHYSICS_SCALE: 45,
+    STYLE: {
+        PADDING: 50,
+    }
 }

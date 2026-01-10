@@ -7,6 +7,9 @@
  * @property {boolean} button_1
  * @property {SpaceLocation} space_location
  * @property {Vec2[]} stones
+ * @property {number} hull_damage
+ * @property {Equipment[]} equipment
+ * @property {Mission} mission
  */
 
 /**
@@ -67,6 +70,14 @@
 
 /**
  * @typedef {"DEEP_SPACE" | "NEBULA" | "ANDROMEDA"} SpaceLocation
+ */
+
+/**
+ * @typedef {"NONE" | "FIND_WARP_DRIVE" | "FIND_BOSS"} Mission
+ */
+
+/**
+ * @typedef {"WARP_DRIVE"} Equipment
  */
 
 /**

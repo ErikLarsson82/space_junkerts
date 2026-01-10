@@ -8,11 +8,13 @@ const _map = require('../json/map.json')
 const _astronaut = require('../json/astronaut.json')
 const _district_nebula = require('../json/district_nebula.json')
 const _stone = require('../json/stone.json')
+const event_handler_import = require('./event_handler')
+
 const gameobject_astronaut = require('./gameobjects/player_astronaut')
 const gameobject_module_nebula_detector = require('./gameobjects/module_nebula_detector')
 const gameobject_stone = require('./gameobjects/module_stone')
 const gameobject_module_camera = require('./gameobjects/module_camera')
-const event_handler_import = require('./event_handler')
+const gameobject_module_ui = require('./gameobjects/module_ui')
 
 const spaceship_sprite = new Image()
 spaceship_sprite.src = "images/spaceship.png"
@@ -54,6 +56,7 @@ const delta = 1.0/FPS
 
 const PHYSICS_SCALE = 45
 
+// ---------------------------------------------------------------------------------------- GameState -----------------------------------------------------------
 /**
  * @type {GameState}
  */
@@ -64,7 +67,11 @@ const gamestate = {
     button_1: false,
     space_location: 'DEEP_SPACE',
     stones: [],
+    hull_damage: 100,
+    equipment: [],
+    mission: 'FIND_WARP_DRIVE',
 }
+// --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 /**
  * @type {GameObject[]}
@@ -74,6 +81,7 @@ const gameobjects = [
     gameobject_astronaut,
     gameobject_module_nebula_detector,
     gameobject_stone,
+    gameobject_module_ui,
 ]
 
 window.addEventListener('load', init)
