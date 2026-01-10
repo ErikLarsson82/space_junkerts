@@ -6,6 +6,7 @@
  * @property {[number, number] | null} axis_right
  * @property {boolean} button_1
  * @property {SpaceLocation} space_location
+ * @property {GameRunningState} game_running_state
  * @property {Vec2[]} stones
  * @property {number} hull_damage
  * @property {Equipment[]} equipment
@@ -52,6 +53,10 @@
  */
 
 /**
+ * @typedef { "EXIT_NEBULA" | "PLAYER_DAMAGE" | "COLLECT_WARP_DRIVE"} GameEvent
+ */
+
+/**
  * @typedef {Object} Vec2
  * @property {number} x
  * @property {number} y
@@ -74,6 +79,10 @@
 
 /**
  * @typedef {"NONE" | "FIND_WARP_DRIVE" | "FIND_BOSS"} Mission
+ */
+
+/**
+ * @typedef {"RUNNING" | "GAME_OVER_SUCCESS" | "GAME_OVER_DEAD"} GameRunningState
  */
 
 /**

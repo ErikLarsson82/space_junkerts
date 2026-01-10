@@ -1,4 +1,4 @@
-const { SCREEN_HEIGHT, STYLE } = require("../magic_numbers")
+const { SCREEN_HEIGHT, STYLE, SCREEN_WIDTH } = require("../magic_numbers")
 
 /** @type {Record<Mission, string>} */
 const missionLabel = {
@@ -22,7 +22,7 @@ const gameobject_module_ui = {
         
     },
     update: (gamestate, world) => {
-        
+        if (gamestate.equipment.find(x=>x==='WARP_DRIVE')) gamestate.mission = "FIND_BOSS"
     },
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== 'RENDER_UI') return
@@ -31,7 +31,7 @@ const gameobject_module_ui = {
             context.save()
             context.translate(STYLE.PADDING, SCREEN_HEIGHT / 2)
 
-            context.textAlign = "left"
+            context.textAlign = 'left'
             
             context.fillStyle = 'gray'
             context.font = "18px sans-serif"
@@ -55,7 +55,8 @@ const gameobject_module_ui = {
             context.save()
             context.translate(STYLE.PADDING, SCREEN_HEIGHT - STYLE.PADDING)
 
-            context.font = "22px sans-serif"
+            context.textAlign = 'left'
+            context.font = '22px sans-serif'
             context.fillStyle = 'white'
             const eq = gamestate.equipment.length === 0 ? 'None' : gamestate.equipment.join(', ')
             context.fillText(`Equipment: ${eq}`, 0, -30)
@@ -63,6 +64,22 @@ const gameobject_module_ui = {
             progress_bar(context, gamestate.hull_damage)
             
             context.restore()
+        }
+
+        {
+            // Game over states
+            if (gamestate.game_running_state === 'GAME_OVER_DEAD') {
+                context.font = '120px sans-serif'
+                context.fillStyle = '#800000'
+                context.textAlign = "center"
+                context.fillText(`GAME OVER`, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+            }
+            if (gamestate.game_running_state === 'GAME_OVER_SUCCESS') {
+                context.font = '120px sans-serif'
+                context.fillStyle = 'white'
+                context.textAlign = "center"
+                context.fillText(`YOU MADE IT`, SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+            }
         }
     }
 }

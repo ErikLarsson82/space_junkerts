@@ -1,18 +1,14 @@
 /**
- * @typedef { "EXIT_NEBULA" | "JANNE_JOFFERT"} Event
- */
-
-/**
  * @typedef {Object} EventHandler
- * @property {(id: string, fn: (arg0: Event) => void) => void} subscribe
+ * @property {(id: string, fn: (arg0: GameEvent) => void) => void} subscribe
  * @property {(idPrime: string) => void} unsubscribe
- * @property {(event: Event) => void} dispatch
+ * @property {(event: GameEvent) => void} dispatch
  */
 
 /**
  * @typedef {Object} EventObject
  * @property {string} id
- * @property {(arg0: Event) => void} fn
+ * @property {(arg0: GameEvent) => void} fn
  */
 
 /** @type {EventObject[]} */
@@ -33,7 +29,11 @@ module.exports = {
                 ids = ids.filter(({id}) => id !== idPrime)
             },
             dispatch: (event) => {
-                ids.forEach(({fn}) => fn(event))
+                ids.forEach(({id, fn}) => {
+                    if (id === event) {
+                        fn(event)
+                    }
+                })
             }
         }
 

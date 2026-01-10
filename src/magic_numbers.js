@@ -6,5 +6,12 @@ module.exports = {
     PHYSICS_SCALE: 45,
     STYLE: {
         PADDING: 50,
-    }
+    },
+    COLLISION: {
+        COLLISION_THRESHOLD: 0.3,
+        COLLISION_DAMAGE_MULTIPLIER: 25,
+    },
+    ANIMATION_TIMING: {
+        PLAYER_DAMAGE_ANIMATION_TIME: 10,
+    },
 }
