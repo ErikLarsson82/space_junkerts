@@ -5,25 +5,48 @@
  * @property {[number, number] | null} axis_left
  * @property {[number, number] | null} axis_right
  * @property {boolean} button_1
+ * @property {boolean} button_1_token
  * @property {SpaceLocation} space_location
  * @property {GameRunningState} game_running_state
  * @property {Vec2[]} stones
  * @property {number} hull_damage
  * @property {Equipment[]} equipment
  * @property {Mission} mission
+ * @property {PlayerControl | null} player_control
  */
 
 /**
- * @typedef {"RENDER_BOX2D" | "RENDER_UI"} RenderPass
+ * @typedef {Object} PlayerControl
+ * @property {ControlType} type
+ * @property {string} id
  */
+
+/** @typedef {"BOX_2D_CONTROL" | "TERMINAL"} ControlType */
+
+/** @typedef {"RENDER_BOX2D" | "RENDER_UI"} RenderPass */
+
+/** @typedef { "SPAWN_ASTRONAUT" | "EXIT_NEBULA" | "PLAYER_DAMAGE" | "COLLECT_WARP_DRIVE"} GameEvent */
+
+/** @typedef {"DEEP_SPACE" | "NEBULA" | "ANDROMEDA"} SpaceLocation */
+
+/** @typedef {"NONE" | "FIND_WARP_DRIVE" | "FIND_BOSS"} Mission */
+
+/** @typedef {"RUNNING" | "GAME_OVER_SUCCESS" | "GAME_OVER_DEAD"} GameRunningState */
+
+/** @typedef {"WARP_DRIVE"} Equipment */
+
+/** @typedef {Record<string, erlRawBodyWrapper>} JsonAssets */
 
 /**
  * @typedef {Object} erlBodyWrapper 
  * @property {any} ApplyImpulse
  * @property {any} GetPosition
  * @property {any} SetLinearDamping
+ * @property {any} SetAngularDamping 
  * @property {any} GetTransform
  * @property {any} GetFixtureList
+ * @property {string} name
+ * @property {string} id
  * @property {any} remove // Now this.... is pod racing
  */
 
@@ -52,9 +75,6 @@
  * @property {(render_pass: RenderPass, gamestate: GameState, world: erlWorldWrapper,context: CanvasRenderingContext2D, spritesheets: SpriteSheetMap) => void} draw
  */
 
-/**
- * @typedef { "EXIT_NEBULA" | "PLAYER_DAMAGE" | "COLLECT_WARP_DRIVE"} GameEvent
- */
 
 /**
  * @typedef {Object} Vec2
@@ -71,24 +91,4 @@
  * @property {number} x
  * @property {number} y
  * @property {number} depth
- */
-
-/**
- * @typedef {"DEEP_SPACE" | "NEBULA" | "ANDROMEDA"} SpaceLocation
- */
-
-/**
- * @typedef {"NONE" | "FIND_WARP_DRIVE" | "FIND_BOSS"} Mission
- */
-
-/**
- * @typedef {"RUNNING" | "GAME_OVER_SUCCESS" | "GAME_OVER_DEAD"} GameRunningState
- */
-
-/**
- * @typedef {"WARP_DRIVE"} Equipment
- */
-
-/**
- * @typedef {Record<string, erlRawBodyWrapper>} JsonAssets
  */

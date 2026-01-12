@@ -1,5 +1,5 @@
 const { SCREEN_WIDTH, NEBULA_CLOSING_DISTANCE } = require("../magic_numbers");
-const { iterate_bodies, assertNotNull, distance } = require("../util/helpers");
+const { iterate_bodies_by_name, assertNotNull, distance, find_body_by_id } = require("../util/helpers");
 const map_loader = require("../util/map_loader");
 
 /** @type {Record<SpaceLocation, string>} */
@@ -18,16 +18,21 @@ const module_nebula_detector = {
         json_pointer = json
     },
     update: (gamestate, world) => {
-        iterate_bodies(world, n=>n==='astronaut_body', astronaut_body => {
+        const target_id = gamestate.player_control?.id
+        find_body_by_id(world, n=>n===target_id, target_body => { 
+            if (!target_body) {
+                gamestate.space_location = "DEEP_SPACE"
+                return   
+            }
             let found = false
-            iterate_bodies(world, n=>n==='district_nebula', body => {
-                if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
+            iterate_bodies_by_name(world, n=>n==='district_nebula', nebula_body => {
+                if (distance(target_body, nebula_body) < NEBULA_CLOSING_DISTANCE) {
                     gamestate.space_location = 'NEBULA'
                     found = true
                 }
             })
-            iterate_bodies(world, n=>n==='district_andromeda', body => {
-                if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
+            iterate_bodies_by_name(world, n=>n==='district_andromeda', nebula_body => {
+                if (distance(target_body, nebula_body) < NEBULA_CLOSING_DISTANCE) {
                     gamestate.space_location = 'ANDROMEDA'
                     found = true
                 }
@@ -49,14 +54,14 @@ const module_nebula_detector = {
         
         if (gamestate.space_location === 'DEEP_SPACE') {
             context.font = "32px sans-serif";
-            iterate_bodies(world, n=>n==='astronaut_body', astronaut_body => {
-                iterate_bodies(world, n=>n==='district_nebula', body => {
+            iterate_bodies_by_name(world, n=>n==='astronaut_body', astronaut_body => {
+                iterate_bodies_by_name(world, n=>n==='district_nebula', body => {
                     context.save()
                     context.translate(1350, 200)
                     context.fillText(`Distance [${labels['NEBULA']}]: ${distance(astronaut_body, body).toFixed(2)} au`, 0, 0)
                     context.restore()        
                 })
-                iterate_bodies(world, n=>n==='district_andromeda', body => {
+                iterate_bodies_by_name(world, n=>n==='district_andromeda', body => {
                     context.save()
                     context.translate(50, 200)
                     context.fillText(`Distance [${labels['ANDROMEDA']}]: ${distance(astronaut_body, body).toFixed(2)} au`, 0, 0)

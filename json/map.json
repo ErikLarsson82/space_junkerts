@@ -9,6 +9,72 @@
 			"angle" : 0,
 			"angularVelocity" : 0,
 			"awake" : true,
+			"fixture" : 
+			[
+				
+				{
+					"density" : 1,
+					"friction" : 0.2,
+					"name" : "fixture0",
+					"polygon" : 
+					{
+						"vertices" : 
+						{
+							"x" : [ 0.5, 0.5, -0.5, -0.5 ],
+							"y" : [ -0.5, 0.5, 0.5, -0.5 ]
+						}
+					}
+				}
+			],
+			"linearVelocity" : 0,
+			"massData-I" : 0.1666666716337204,
+			"massData-mass" : 1,
+			"name" : "ship",
+			"position" : 
+			{
+				"x" : 34.73213958740234,
+				"y" : -6.941296577453613
+			},
+			"type" : 2
+		},
+		
+		{
+			"angle" : 0,
+			"angularVelocity" : 0,
+			"awake" : true,
+			"fixture" : 
+			[
+				
+				{
+					"density" : 1,
+					"friction" : 0.2,
+					"name" : "fixture0",
+					"polygon" : 
+					{
+						"vertices" : 
+						{
+							"x" : [ 0.5, 0.5, -0.5, -0.5 ],
+							"y" : [ -0.5, 0.5, 0.5, -0.5 ]
+						}
+					}
+				}
+			],
+			"linearVelocity" : 0,
+			"massData-I" : 0.1666666716337204,
+			"massData-mass" : 1,
+			"name" : "ship",
+			"position" : 
+			{
+				"x" : 32.71711349487305,
+				"y" : -9.286778450012207
+			},
+			"type" : 2
+		},
+		
+		{
+			"angle" : 0,
+			"angularVelocity" : 0,
+			"awake" : true,
 			"linearVelocity" : 0,
 			"name" : "spawn_warp_drive",
 			"position" : 
@@ -78,6 +144,20 @@
 			{
 				"x" : 37.72492980957031,
 				"y" : -8.066569328308105
+			},
+			"type" : 0
+		},
+		
+		{
+			"active" : false,
+			"angle" : 0,
+			"angularVelocity" : 0,
+			"linearVelocity" : 0,
+			"name" : "spawn_astronaut",
+			"position" : 
+			{
+				"x" : 35.53208923339844,
+				"y" : -10.95499801635742
 			},
 			"type" : 0
 		},
@@ -365,20 +445,6 @@
 			{
 				"x" : 40.06295776367188,
 				"y" : -7.618744373321533
-			},
-			"type" : 0
-		},
-		
-		{
-			"active" : false,
-			"angle" : 0,
-			"angularVelocity" : 0,
-			"linearVelocity" : 0,
-			"name" : "spawn",
-			"position" : 
-			{
-				"x" : 20.05715942382812,
-				"y" : -18.76650619506836
 			},
 			"type" : 0
 		}

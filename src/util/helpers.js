@@ -3,15 +3,37 @@ const { PHYSICS_SCALE } = require("../magic_numbers");
 /**
  * 
  * @param {any} world
- * @param {(id: string) => boolean} matcher
+ * @param {(name: string) => boolean} matcher
  * @param {(arg0: erlBodyWrapper) => void} fn 
  */
-function iterate_bodies(world, matcher, fn) {
+function iterate_bodies_by_name(world, matcher, fn) {
     for (let body = world.GetBodyList(); body; body = body.GetNext()) {
         if (matcher(body.name)) {
             fn(body)
         }
     }
+}
+
+/**
+ * 
+ * @param {any} world
+ * @param {(id: string) => boolean} matcher
+ * @param {(arg0: erlBodyWrapper | null) => void} fn 
+ */
+function find_body_by_id(world, matcher, fn) {
+    let result = null
+    for (let body = world.GetBodyList(); body; body = body.GetNext()) {
+        if (matcher(body.id)) {
+            if (result === null) {
+                result = () => fn(body)
+            } else {
+                throw new Error('duplicate ids found')
+            }
+        }
+    }
+    if (result !== null) {
+        return result()
+    }    
 }
 
 /**
@@ -77,7 +99,8 @@ function distance(bodyA, bodyB) {
 
 module.exports = {
     distance,
-    iterate_bodies,
+    iterate_bodies_by_name,
+    find_body_by_id,
     assertNotNull,
     box2dToScreenPosition,
     aim,

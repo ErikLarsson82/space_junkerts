@@ -2,16 +2,16 @@
  * @typedef {Object} EventHandler
  * @property {(id: string, fn: (arg0: GameEvent) => void) => void} subscribe
  * @property {(idPrime: string) => void} unsubscribe
- * @property {(event: GameEvent) => void} dispatch
+ * @property {(event: GameEvent, metadata: any | null) => void} dispatch
  */
 
 /**
- * @typedef {Object} EventObject
+ * @typedef {Object} EventSubscribers
  * @property {string} id
- * @property {(arg0: GameEvent) => void} fn
+ * @property {(arg0: any | null) => void} fn
  */
 
-/** @type {EventObject[]} */
+/** @type {EventSubscribers[]} */
 let ids = []
 
 module.exports = {
@@ -28,10 +28,10 @@ module.exports = {
             unsubscribe: (idPrime) => {
                 ids = ids.filter(({id}) => id !== idPrime)
             },
-            dispatch: (event) => {
+            dispatch: (event, metadata) => {
                 ids.forEach(({id, fn}) => {
                     if (id === event) {
-                        fn(event)
+                        fn(metadata)
                     }
                 })
             }

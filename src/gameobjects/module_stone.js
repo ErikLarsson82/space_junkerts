@@ -1,7 +1,7 @@
 
 const Box2D = require("../Box2D-module")
 const { PHYSICS_SCALE } = require("../magic_numbers")
-const { iterate_bodies } = require("../util/helpers")
+const { iterate_bodies_by_name } = require("../util/helpers")
 
 /** @type {GameObject} */
 const gameobject_stone = {
@@ -13,7 +13,7 @@ const gameobject_stone = {
     },
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== "RENDER_BOX2D") return
-        iterate_bodies(world, n=>n==='stone', body => {
+        iterate_bodies_by_name(world, n=>n==='stone', body => {
             context.save()
             context.fillStyle = 'purple'
             context.strokeStyle = 'white'

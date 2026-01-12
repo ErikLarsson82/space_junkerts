@@ -67,6 +67,45 @@
         "angle" : 0,
         "angularVelocity" : 0,
         "awake" : true,
+        "fixture" : 
+        [
+          
+          {
+            "density" : 1,
+            "friction" : 0.2,
+            "id" : 1,
+            "name" : "fixture0",
+            "shapes" : 
+            [
+              
+              {
+                "type" : "polygon"
+              }
+            ],
+            "vertices" : 
+            {
+              "x" : [ -0.5, 0.5, 0.5, -0.5 ],
+              "y" : [ -0.5, -0.5, 0.5, 0.5 ]
+            }
+          }
+        ],
+        "id" : 1,
+        "linearVelocity" : 0,
+        "massData-I" : 0.1666666716337204,
+        "massData-mass" : 1,
+        "name" : "ship",
+        "position" : 
+        {
+          "x" : 32.71711349487305,
+          "y" : -9.286778450012207
+        },
+        "type" : "dynamic"
+      },
+      
+      {
+        "angle" : 0,
+        "angularVelocity" : 0,
+        "awake" : true,
         "id" : 2,
         "linearVelocity" : 0,
         "name" : "district_nebula",
@@ -284,11 +323,11 @@
         "angularVelocity" : 0,
         "id" : 7,
         "linearVelocity" : 0,
-        "name" : "spawn",
+        "name" : "spawn_astronaut",
         "position" : 
         {
-          "x" : 20.05715942382812,
-          "y" : -18.76650619506836
+          "x" : 35.53208923339844,
+          "y" : -10.95499801635742
         },
         "type" : "static"
       },
@@ -363,6 +402,45 @@
           "y" : 0.3508367836475372
         },
         "type" : "static"
+      },
+      
+      {
+        "angle" : 0,
+        "angularVelocity" : 0,
+        "awake" : true,
+        "fixture" : 
+        [
+          
+          {
+            "density" : 1,
+            "friction" : 0.2,
+            "id" : 6,
+            "name" : "fixture0",
+            "shapes" : 
+            [
+              
+              {
+                "type" : "polygon"
+              }
+            ],
+            "vertices" : 
+            {
+              "x" : [ -0.5, 0.5, 0.5, -0.5 ],
+              "y" : [ -0.5, -0.5, 0.5, 0.5 ]
+            }
+          }
+        ],
+        "id" : 10,
+        "linearVelocity" : 0,
+        "massData-I" : 0.1666666716337204,
+        "massData-mass" : 1,
+        "name" : "ship",
+        "position" : 
+        {
+          "x" : 34.73213958740234,
+          "y" : -6.941296577453613
+        },
+        "type" : "dynamic"
       }
     ],
     "positionIterations" : 3,

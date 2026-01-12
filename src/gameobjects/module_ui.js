@@ -27,6 +27,13 @@ const gameobject_module_ui = {
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== 'RENDER_UI') return
         {
+            // Debug
+            context.fillStyle = 'gray'
+            context.font = "18px sans-serif"
+            context.fillText(gamestate.player_control?.type ?? '', 800, 30)
+            context.fillText(gamestate.player_control?.id ?? '', 800, 45)
+        }
+        {
             // Mission
             context.save()
             context.translate(STYLE.PADDING, SCREEN_HEIGHT / 2)

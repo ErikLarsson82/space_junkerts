@@ -1,5 +1,5 @@
 const { PHYSICS_SCALE, SCREEN_WIDTH, SCREEN_HEIGHT, NEBULA_CLOSING_DISTANCE } = require("../magic_numbers")
-const { iterate_bodies, box2dToScreenPosition, distance } = require("../util/helpers")
+const { iterate_bodies_by_name, box2dToScreenPosition, distance, find_body_by_id } = require("../util/helpers")
 
 /** @type {GameObject} */
 const gameobject_camera = {
@@ -7,18 +7,22 @@ const gameobject_camera = {
         
     },
     update: (gamestate, world) => {
+        const target_id = gamestate.player_control?.id
+
         if (gamestate.space_location === 'DEEP_SPACE') {
-            iterate_bodies(world, n=>n==='astronaut_body', body => {
-                const pos = camera_translation_center_on(body.GetPosition())
+            find_body_by_id(world, n=>n===target_id, target_body => {
+                if (!target_body) return
+                const pos = camera_translation_center_on(target_body.GetPosition())
                 gamestate.camera.x = pos.x
                 gamestate.camera.y = pos.y
             })        
         } else {
             // Inside nebula
-            iterate_bodies(world, n=>n ? n.includes('district_') : false, body => {
-                iterate_bodies(world, n=>n==='astronaut_body', astronaut_body => {
-                    if (distance(astronaut_body, body) < NEBULA_CLOSING_DISTANCE) {
-                        const pos = camera_translation_center_on(body.GetPosition())
+            iterate_bodies_by_name(world, n=>n ? n.includes('district_') : false, nebula_body => {
+                find_body_by_id(world, n=>n===target_id, target_body => {
+                    if (!target_body) return
+                    if (distance(target_body, nebula_body) < NEBULA_CLOSING_DISTANCE) {
+                        const pos = camera_translation_center_on(nebula_body.GetPosition())
                         gamestate.camera.x = pos.x
                         gamestate.camera.y = pos.y
                     }

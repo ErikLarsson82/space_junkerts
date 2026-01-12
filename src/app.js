@@ -17,11 +17,14 @@ const gameobject_module_nebula_detector = require('./gameobjects/module_nebula_d
 const gameobject_stone = require('./gameobjects/module_stone')
 const gameobject_module_camera = require('./gameobjects/module_camera')
 const gameobject_module_ui = require('./gameobjects/module_ui')
+const gameobject_ship = require('./gameobjects/module_ship')
 
 const spaceship_sprite = new Image()
 spaceship_sprite.src = "images/spaceship.png"
 const warp_drive_sprite = new Image()
 warp_drive_sprite.src = "images/warp_drive.png"
+const astronaut_sprite = new Image()
+astronaut_sprite.src = "images/astronaut.png"
 
 /**
  * @type {SpriteSheetMap}
@@ -29,6 +32,7 @@ warp_drive_sprite.src = "images/warp_drive.png"
 const spritesheets = {
     player_ship: spaceship_sprite,
     warp_drive: warp_drive_sprite,
+    astronaut: astronaut_sprite,
 }
 
 /** @type {JsonAssets} */
@@ -71,12 +75,14 @@ const gamestate = {
     axis_left: null,
     axis_right: null,
     button_1: false,
+    button_1_token: false,
     space_location: 'DEEP_SPACE',
     game_running_state: 'RUNNING',
     stones: [],
     hull_damage: 100,
     equipment: [],
     mission: 'FIND_WARP_DRIVE',
+    player_control: null,
 }
 // --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -88,6 +94,7 @@ const gameobjects = [
     gameobject_astronaut,
     gameobject_module_nebula_detector,
     gameobject_stone,
+    gameobject_ship,
     gameobject_warp_drive,
     gameobject_module_ui,
 ]
@@ -121,7 +128,7 @@ function init() {
     if (!world) throw new Error('Unable to create Box2D world')
         
     map_loader(world, json.map)
-    
+
     gameobjects.forEach(
         ({init}) => init(gamestate, assertNotNull(world), json, assertNotNull(event_handler))
     )
@@ -139,6 +146,8 @@ function gameTick() {
     if (gamestate.game_running_state === 'RUNNING') {
 
         world.Step(delta, 4, 4)
+
+        if (!gamestate.button_1) gamestate.button_1_token = true
 
         gameobjects.forEach(
             ({update}) => update(gamestate, assertNotNull(world), assertNotNull(event_handler))
@@ -202,18 +211,18 @@ function setupContacts(contactListener) {
         if (contact.m_fixtureA.name === 'stone_fixture' || contact.m_fixtureB.name === 'stone_fixture') {            
             if (impulse.normalImpulses[0] > COLLISION.COLLISION_THRESHOLD) {
                 gamestate.hull_damage -= (impulse.normalImpulses[0] - (COLLISION.COLLISION_THRESHOLD*0.9)) * COLLISION.COLLISION_DAMAGE_MULTIPLIER
-                event_handler?.dispatch("PLAYER_DAMAGE")
+                event_handler?.dispatch("PLAYER_DAMAGE", null)
             }
             if (impulse.normalImpulses[1] > COLLISION.COLLISION_THRESHOLD) {
                 gamestate.hull_damage -= (impulse.normalImpulses[1] - (COLLISION.COLLISION_THRESHOLD*0.9)) * COLLISION.COLLISION_DAMAGE_MULTIPLIER
-                event_handler?.dispatch("PLAYER_DAMAGE")
+                event_handler?.dispatch("PLAYER_DAMAGE", null)
             }
         }
     }
     // @ts-ignore
     contactListener.BeginContact = contact => {
         if (hasBodyName(contact, 'astronaut_body') && hasBodyName(contact, 'warp_drive_body')) {
-            event_handler?.dispatch("COLLECT_WARP_DRIVE")
+            event_handler?.dispatch("COLLECT_WARP_DRIVE", null)
             const target = contact.m_fixtureA.m_body === 'astonaut_body' ? contact.m_fixtureA.m_body : contact.m_fixtureB.m_body
             target.remove = true
         } 
