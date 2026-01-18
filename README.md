@@ -20,3 +20,9 @@
 - Bara thrusters kan åka mellan sektorer
 
 - Rescue-ping
+
+
+
+
+VAD SOM HÄNDE:
+Jag hade inte tänkt igenom systemet för terminaler och att borda/hoppa ut från skepp, så det är väldigt komplicerat och svårjobbat. Dags att skapa generella events??

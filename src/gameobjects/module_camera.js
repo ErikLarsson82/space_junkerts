@@ -8,7 +8,7 @@ const gameobject_camera = {
     },
     update: (gamestate, world) => {
         const target_id = gamestate.player_control?.id
-
+        
         if (gamestate.space_location === 'DEEP_SPACE') {
             find_body_by_id(world, n=>n===target_id, target_body => {
                 if (!target_body) return

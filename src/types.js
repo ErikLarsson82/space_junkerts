@@ -6,6 +6,8 @@
  * @property {[number, number] | null} axis_right
  * @property {boolean} button_1
  * @property {boolean} button_1_token
+ * @property {boolean} button_2
+ * @property {boolean} button_2_token
  * @property {SpaceLocation} space_location
  * @property {GameRunningState} game_running_state
  * @property {Vec2[]} stones
@@ -13,7 +15,17 @@
  * @property {Equipment[]} equipment
  * @property {Mission} mission
  * @property {PlayerControl | null} player_control
+ * @property {Terminal | null} terminal
  */
+
+/**
+ * @typedef {Object} Terminal
+ * @property {number} terminal_option_index
+ * @property {TerminalOption[]} terminal_options
+ * @property {Vec2} pos
+ */
+
+/** @typedef {"BOARD_SHIP" | "ACCESS_SHIP_TERMINAL" | "ENGINE_STATUS"} TerminalOption */
 
 /**
  * @typedef {Object} PlayerControl

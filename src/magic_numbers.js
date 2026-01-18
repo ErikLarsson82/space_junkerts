@@ -14,4 +14,5 @@ module.exports = {
     ANIMATION_TIMING: {
         PLAYER_DAMAGE_ANIMATION_TIME: 10,
     },
+    ASTRONAUT_BODY_ID: "player_0",
 }

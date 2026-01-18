@@ -16,6 +16,7 @@ const gameobject_astronaut = require('./gameobjects/player_astronaut')
 const gameobject_module_nebula_detector = require('./gameobjects/module_nebula_detector')
 const gameobject_stone = require('./gameobjects/module_stone')
 const gameobject_module_camera = require('./gameobjects/module_camera')
+const gameobject_module_terminal = require('./gameobjects/module_terminal')
 const gameobject_module_ui = require('./gameobjects/module_ui')
 const gameobject_ship = require('./gameobjects/module_ship')
 
@@ -76,6 +77,8 @@ const gamestate = {
     axis_right: null,
     button_1: false,
     button_1_token: false,
+    button_2: false,
+    button_2_token: false,
     space_location: 'DEEP_SPACE',
     game_running_state: 'RUNNING',
     stones: [],
@@ -83,6 +86,7 @@ const gamestate = {
     equipment: [],
     mission: 'FIND_WARP_DRIVE',
     player_control: null,
+    terminal: null,
 }
 // --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -96,6 +100,7 @@ const gameobjects = [
     gameobject_stone,
     gameobject_ship,
     gameobject_warp_drive,
+    gameobject_module_terminal,
     gameobject_module_ui,
 ]
 
@@ -148,6 +153,7 @@ function gameTick() {
         world.Step(delta, 4, 4)
 
         if (!gamestate.button_1) gamestate.button_1_token = true
+        if (!gamestate.button_2) gamestate.button_2_token = true
 
         gameobjects.forEach(
             ({update}) => update(gamestate, assertNotNull(world), assertNotNull(event_handler))

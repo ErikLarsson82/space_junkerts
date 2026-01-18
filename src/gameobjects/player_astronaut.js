@@ -1,10 +1,8 @@
 const map_loader = require('../util/map_loader')
 const { iterate_bodies_by_name, box2dToScreenPosition, aim, distance, find_body_by_id } = require('../util/helpers')
-const { ANIMATION_TIMING } = require('../magic_numbers')
+const { ANIMATION_TIMING, ASTRONAUT_BODY_ID } = require('../magic_numbers')
 
 let damage_animation_counter = 0
-
-const astronaut_body_id = "player_0"
 
 /** @type {GameObject} */
 const gameobject_player_astronaut = {
@@ -17,10 +15,10 @@ const gameobject_player_astronaut = {
         })
         event_handler.subscribe('SPAWN_ASTRONAUT', position => { 
             const [astronaut] = map_loader(world, json.astronaut, position)       
-            astronaut.id = astronaut_body_id
+            astronaut.id = ASTRONAUT_BODY_ID
             gamestate.player_control = {
                 type: 'BOX_2D_CONTROL',
-                id: astronaut_body_id,
+                id: ASTRONAUT_BODY_ID,
             }
         })
 
@@ -36,15 +34,30 @@ const gameobject_player_astronaut = {
             gamestate.game_running_state = 'GAME_OVER_DEAD'
         }
         
-        if (gamestate.player_control?.type === 'BOX_2D_CONTROL' && gamestate.player_control?.id === astronaut_body_id) {
-            find_body_by_id(world, n=>n===astronaut_body_id, body => {
+        if (gamestate.player_control?.type === 'BOX_2D_CONTROL' && gamestate.player_control?.id === ASTRONAUT_BODY_ID) {
+            find_body_by_id(world, n=>n===ASTRONAUT_BODY_ID, body => {
                 if (!body) return
+
+                if (gamestate.button_1 && gamestate.button_1_token) {
+                    gamestate.button_1_token = false
+                    // TODO move this
+                    gamestate.terminal = {
+                        pos: box2dToScreenPosition(body.GetPosition()),
+                        terminal_option_index: 0,
+                        terminal_options: ["BOARD_SHIP", "ACCESS_SHIP_TERMINAL"],
+                    }
+                    gamestate.player_control = {
+                        type: "TERMINAL",
+                        id: "temp_id", // TODO add
+                    }
+                }
+
                 if (gamestate.axis_left === null) return
                 body.ApplyImpulse(aim(gamestate.axis_left, 0.05), body.GetPosition())
                 body.SetLinearDamping(4)
             })
-            if (gamestate.button_1 && gamestate.button_1_token) {
-                gamestate.button_1_token = false
+            
+                /*
                 find_body_by_id(world, n=>n===astronaut_body_id, astronaut_body => {
                     if (!astronaut_body) return
                     iterate_bodies_by_name(world, n=>n==='ship', ship_body => {
@@ -57,13 +70,13 @@ const gameobject_player_astronaut = {
                         }
                     })
                 })
-                
-            }
+                */
+            
         }        
     },
     draw: (render_pass, gamestate, world, context, spritesheets) => {
         if (render_pass !== "RENDER_BOX2D") return
-        find_body_by_id(world, n=>n===astronaut_body_id, body => {
+        find_body_by_id(world, n=>n===ASTRONAUT_BODY_ID, body => {
             if (!body) return       
             context.save()
             const pos = box2dToScreenPosition(body.GetPosition())

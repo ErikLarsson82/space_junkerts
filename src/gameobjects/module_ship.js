@@ -19,6 +19,7 @@ const gameobject_ship = {
     update: (gamestate, world) => {
         iterate_bodies_by_name(world, n=>n==='ship', body => {
             body.SetAngularDamping(0.1)
+            body.SetLinearDamping(0.2)
         })
         if (gamestate.player_control?.type === "BOX_2D_CONTROL") {
             iterate_bodies_by_name(world, n=>n==='ship', body => {
@@ -34,7 +35,7 @@ const gameobject_ship = {
                 find_body_by_id(world, n=>n===gamestate.player_control?.id, body => {
                     if (!body) return
                     assertNotNull(event_pointer).dispatch("SPAWN_ASTRONAUT", { x: body.GetPosition().x, y: body.GetPosition().y - 0.3 })                    
-                })                
+                })
             }  
         }             
     },
