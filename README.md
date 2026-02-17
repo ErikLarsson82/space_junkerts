@@ -1,4 +1,4 @@
-- Spruta features
+- Spruta features - FÖRVÄNTANSHANTERING JANNE VAFAN
 
 - Astronaut som kan borda skepp
     - Montera olika "pods" på skepp
