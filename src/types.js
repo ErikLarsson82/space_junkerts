@@ -16,6 +16,7 @@
  * @property {Mission} mission
  * @property {PlayerControl | null} player_control
  * @property {Terminal | null} terminal
+ * @property {any[]} dockables
  */
 
 /**

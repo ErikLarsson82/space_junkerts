@@ -4,11 +4,14 @@ const { SCREEN_WIDTH, SCREEN_HEIGHT, COLLISION } = require('./magic_numbers')
 const map_loader = require('./util/map_loader')
 const init_gamepad = require('./gamepads/gamepad_interface')
 const { assertNotNull } = require('./util/helpers')
+
 const _map = require('../json/map.json')
 const _astronaut = require('../json/astronaut.json')
 const _district_nebula = require('../json/district_nebula.json')
 const _stone = require('../json/stone.json')
 const _warp_drive = require('../json/warp_drive.json')
+const _dockable = require('../json/dockable.json')
+
 const event_handler_import = require('./event_handler')
 
 const gameobject_warp_drive = require('./gameobjects/warp_drive')
@@ -19,6 +22,7 @@ const gameobject_module_camera = require('./gameobjects/module_camera')
 const gameobject_module_terminal = require('./gameobjects/module_terminal')
 const gameobject_module_ui = require('./gameobjects/module_ui')
 const gameobject_ship = require('./gameobjects/module_ship')
+const gameobject_dockable = require('./gameobjects/module_dockable')
 
 const spaceship_sprite = new Image()
 spaceship_sprite.src = "images/spaceship.png"
@@ -43,6 +47,7 @@ const json = {
     district_nebula: _district_nebula,
     stone: _stone,
     warp_drive: _warp_drive,
+    dockable: _dockable,
 }
 
 /** @type {HTMLCanvasElement | null} */
@@ -87,6 +92,7 @@ const gamestate = {
     mission: 'FIND_WARP_DRIVE',
     player_control: null,
     terminal: null,
+    dockables: [],
 }
 // --------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -94,14 +100,15 @@ const gamestate = {
  * @type {GameObject[]}
  */
 const gameobjects = [    
-    gameobject_module_camera,
-    gameobject_astronaut,
-    gameobject_module_nebula_detector,
-    gameobject_stone,
-    gameobject_ship,
-    gameobject_warp_drive,
-    gameobject_module_terminal,
-    gameobject_module_ui,
+    gameobject_dockable,
+    //gameobject_module_camera,
+    //gameobject_astronaut,
+    //gameobject_module_nebula_detector,
+    //gameobject_stone,
+    //gameobject_ship,
+    //gameobject_warp_drive,
+    //gameobject_module_terminal,
+    //gameobject_module_ui,
 ]
 
 window.addEventListener('load', init)
@@ -167,7 +174,7 @@ function gameTick() {
 
     context?.save()
     context?.translate(-gamestate.camera.x, -gamestate.camera.y)
-    gameobjects.forEach(
+    false && gameobjects.forEach(
         ({draw}) => draw("RENDER_BOX2D", gamestate, assertNotNull(world), assertNotNull(context), spritesheets)
     )
     context?.restore()

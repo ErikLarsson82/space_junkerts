@@ -88,8 +88,16 @@ function distance(bodyA, bodyB) {
     let posA = bodyA.GetPosition()
     let posB = bodyB.GetPosition()
 
-    let dx = posB.x - posA.x
-    let dy = posB.y - posA.y
+    return inner_distance(posA, posB)
+}
+
+/**
+ * @param {any} a
+ * @param {any} b
+ */
+function inner_distance(a, b) {
+    let dx = b.x - a.x
+    let dy = b.y - a.y
     let distance = Math.sqrt(dx * dx + dy * dy)
 
     return distance
@@ -99,6 +107,7 @@ function distance(bodyA, bodyB) {
 
 module.exports = {
     distance,
+    inner_distance,
     iterate_bodies_by_name,
     find_body_by_id,
     assertNotNull,
